@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with: { version: "0.13.5" } # deploy/api.Dockerfile's uv; make tooling checks it (TASK-252)
         if: hashFiles('backend/pyproject.toml') != ''
       - name: Backend — unit, golden, differential, contract (properties at 200 examples, parallel)
@@ -40,7 +40,7 @@ jobs:
           fi
           uv sync --locked
           uv run --locked pytest -q -n auto --hypothesis-profile=pr
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: hashFiles('frontend/package.json') != ''
         with: { node-version-file: .nvmrc, cache: npm, cache-dependency-path: package-lock.json }
       - name: Install the npm workspace (root package-lock.json)
